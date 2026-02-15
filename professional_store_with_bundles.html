@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDD - Direct Digital Downloads | Professional Training Systems</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2438 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff9500;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ff9500 0%, #ff7700 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 149, 0, 0.4);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2438 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="1200" height="400" fill="url(%23grid)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-logo {
+            margin-bottom: 30px;
+        }
+
+        .hero-logo img {
+            height: 200px;
+            width: auto;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff9500 0%, #ff7700 100%);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 149, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 16px 40px;
+            border: 2px solid white;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1a3a52;
+        }
+
+        /* TRUST SECTION */
+        .trust-section {
+            background: white;
+            padding: 40px 20px;
+            border-bottom: 3px solid #ff9500;
+        }
+
+        .trust-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .trust-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .trust-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .trust-item h3 {
+            color: #1a3a52;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .trust-item p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* PRODUCTS SECTION */
+        .products-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: #1a3a52;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 16px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .bundle-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #ff9500 0%, #ff7700 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .savings-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #28a745;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a3a52;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 24px;
+            color: #ff9500;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .product-original-price {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .product-button {
+            background: linear-gradient(135deg, #ff9500 0%, #ff7700 100%);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .product-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 149, 0, 0.3);
+        }
+
+        /* CATEGORY HEADERS */
+        .category-header {
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2438 100%);
+            color: white;
+            padding: 30px 20px;
+            margin: 40px 0 30px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .category-header h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .category-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1a3a52;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: #ff9500;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ddd;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #ff9500;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 20px;
+            }
+
+            nav {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .hero-logo img {
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="book_covers/DDD_stamp_design.png" alt="DDD Logo">
+                <span>DDD</span>
+            </div>
+            <nav>
+                <a href="#bundles">Bundles</a>
+                <a href="#safety">Safety</a>
+                <a href="#welding">Welding</a>
+                <a href="#qaqc">QA/QC</a>
+                <a href="#" class="cta-button">Shop Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <img src="book_covers/DDD_stamp_design.png" alt="DDD Certified Quality">
+            </div>
+            <h1>Professional Training Systems for Industry Leaders</h1>
+            <p>Comprehensive safety, welding inspection, and QA/QC training materials trusted by professionals worldwide</p>
+            <div class="hero-buttons">
+                <a href="#bundles" class="btn-primary">Shop Bundles & Save</a>
+                <a href="#safety" class="btn-secondary">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST SECTION -->
+    <section class="trust-section">
+        <div class="trust-container">
+            <div class="trust-item">
+                <div class="trust-icon">✓</div>
+                <h3>Expert Verified</h3>
+                <p>Created by industry professionals with decades of experience</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">⚡</div>
+                <h3>Instant Delivery</h3>
+                <p>Download your complete training systems immediately after purchase</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🔒</div>
+                <h3>Secure Checkout</h3>
+                <p>Safe, encrypted transactions with trusted payment processors</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUNDLES SECTION -->
+    <section class="products-section" id="bundles">
+        <div class="category-header">
+            <h2>🎁 SPECIAL BUNDLE OFFERS - SAVE BIG!</h2>
+            <p>Get more, pay less! Our most popular bundles with incredible savings</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="savings-badge">SAVE $200</div>
+                <div class="bundle-badge">BUNDLE</div>
+                <div class="product-image">
+                    <div style="background: linear-gradient(135deg, #1a3a52 0%, #0f2438 100%); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 48px; flex-direction: column; gap: 10px;">
+                        <span>📚</span>
+                        <span style="font-size: 14px;">10 Safety Books</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Safety Series Complete Bundle</div>
+                    <div class="product-original-price">Regular: $999.99</div>
+                    <div class="product-price">$799.99</div>
+                    <div class="product-description">All 10 safety training systems with ebooks, posters, and training decks</div>
+                    <button class="product-button">Buy Bundle</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="savings-badge">SAVE $40</div>
+                <div class="bundle-badge">BUNDLE</div>
+                <div class="product-image">
+                    <div style="background: linear-gradient(135deg, #ff9500 0%, #ff7700 100%); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 48px; flex-direction: column; gap: 10px;">
+                        <span>🔧</span>
+                        <span style="font-size: 14px;">3 Welding Books</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Welding Inspection Bundle</div>
+                    <div class="product-original-price">Regular: $389.99</div>
+                    <div class="product-price">$349.99</div>
+                    <div class="product-description">All 3 welding inspection systems with complete training materials</div>
+                    <button class="product-button">Buy Bundle</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="savings-badge">SAVE $300</div>
+                <div class="bundle-badge">BEST VALUE</div>
+                <div class="product-image">
+                    <div style="background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 48px; flex-direction: column; gap: 10px;">
+                        <span>⭐</span>
+                        <span style="font-size: 14px;">13 Books</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Professional Bundle</div>
+                    <div class="product-original-price">Regular: $1,299.99</div>
+                    <div class="product-price">$999.99</div>
+                    <div class="product-description">All 10 safety books + all 3 welding books. Everything you need!</div>
+                    <button class="product-button">Buy Bundle</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="savings-badge">SAVE $700</div>
+                <div class="bundle-badge">ULTIMATE</div>
+                <div class="product-image">
+                    <div style="background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 48px; flex-direction: column; gap: 10px;">
+                        <span>🏆</span>
+                        <span style="font-size: 14px;">13 Books + QA/QC</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Complete Collection</div>
+                    <div class="product-original-price">Regular: $2,499.99</div>
+                    <div class="product-price">$1,799.99</div>
+                    <div class="product-description">Everything! All 13 books + QA/QC Protocol System. The ultimate package!</div>
+                    <button class="product-button">Buy Complete</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAFETY SERIES -->
+    <section class="products-section" id="safety">
+        <div class="category-header">
+            <h2>Safety Series</h2>
+            <p>10 Comprehensive Training Systems @ $99.99 each</p>
+            <p style="font-size: 14px; margin-top: 10px;">Each includes: Ebook + 18 Posters + 12-Slide Training Deck</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/The_Truth_Offshore_Fatigue_Cover_OUTSTANDING.png" alt="Fatigue Management">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Fatigue Management</div>
+                    <div class="product-price">$99.99</div>
+                    <div class="product-description">Complete guide to managing fatigue in offshore and industrial environments</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/Fall_Protection_Cover_OUTSTANDING.png" alt="Fall Protection">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Fall Protection</div>
+                    <div class="product-price">$99.99</div>
+                    <div class="product-description">Essential fall protection training and protocols</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/LOTO_Cover_OUTSTANDING.png" alt="Lockout/Tagout">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Lockout/Tagout (LOTO)</div>
+                    <div class="product-price">$99.99</div>
+                    <div class="product-description">Controlling hazardous energy in industrial settings</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/Electrical_Safety_Cover_V2_OUTSTANDING.png" alt="Electrical Safety">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Electrical Safety</div>
+                    <div class="product-price">$99.99</div>
+                    <div class="product-description">The definitive guide to electrical safety</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/Confined_Space_Entry_Cover_CORRECTED.png" alt="Confined Space Entry">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Confined Space Entry</div>
+                    <div class="product-price">$99.99</div>
+                    <div class="product-description">Comprehensive confined space entry training</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/Fire_Safety_Prevention_Cover.png" alt="Fire Safety">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Fire Safety & Prevention</div>
+                    <div class="product-price">$99.99</div>
+                    <div class="product-description">Fire safety protocols and prevention strategies</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/Hot_Work_Safety_Cover.png" alt="Hot Work Safety">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Hot Work Safety</div>
+                    <div class="product-price">$99.99</div>
+                    <div class="product-description">Safe hot work practices and procedures</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/H2S_Awareness_Cover.png" alt="H2S Awareness">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">H2S Awareness</div>
+                    <div class="product-price">$99.99</div>
+                    <div class="product-description">Understanding hydrogen sulfide hazards</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/Crane_Lifting_Operations_Cover(1).png" alt="Crane & Lifting">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Crane & Lifting Operations</div>
+                    <div class="product-price">$99.99</div>
+                    <div class="product-description">Critical guide to safe crane and lifting operations</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/HazCom_GHS_Cover.png" alt="Hazard Communication">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Hazard Communication (GHS)</div>
+                    <div class="product-price">$99.99</div>
+                    <div class="product-description">Understanding chemical hazards and GHS standards</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WELDING INSPECTION SERIES -->
+    <section class="products-section" id="welding">
+        <div class="category-header">
+            <h2>Welding Inspection Series</h2>
+            <p>3 Advanced Training Systems @ $129.99 each</p>
+            <p style="font-size: 14px; margin-top: 10px;">Each includes: Ebook + 18 Posters + 12-Slide Training Deck</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/Welding_Inspection_Book_01_Cover(1).png" alt="Welding Inspection Foundations">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Foundations of Welding Inspection</div>
+                    <div class="product-price">$129.99</div>
+                    <div class="product-description">Essential welding inspection principles and practices</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/Welding_Inspection_Book_02_Cover(1).png" alt="NDT Mastery">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Mastering Non-Destructive Testing (NDT)</div>
+                    <div class="product-price">$129.99</div>
+                    <div class="product-description">Advanced NDT techniques and applications</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/Welding_Inspection_Book_03_Cover.png" alt="Welding Defects">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Welding Defects Uncovered</div>
+                    <div class="product-price">$129.99</div>
+                    <div class="product-description">Identifying and preventing welding defects</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QA/QC SYSTEMS -->
+    <section class="products-section" id="qaqc">
+        <div class="category-header">
+            <h2>Premium QA/QC Systems</h2>
+            <p>Professional Quality Assurance & Control Solutions</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="book_covers/QAQCProtocol_Book_04_Cover.png" alt="QA/QC Protocol System">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">QA/QC Handoff Protocol System</div>
+                    <div class="product-price">$499.99</div>
+                    <div class="product-description">Complete QA/QC documentation system with templates and video training</div>
+                    <button class="product-button">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About DDD</h3>
+                <p>Direct Digital Downloads provides professional training systems for safety managers, QA/QC inspectors, and industry professionals worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#bundles">Bundles</a>
+                <a href="#safety">Safety Series</a>
+                <a href="#welding">Welding Series</a>
+                <a href="#qaqc">QA/QC Systems</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: info@ddddownloads.store</p>
+                <p>Expert Verified • Industry Trusted • Instantly Delivered</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Direct Digital Downloads. All rights reserved. | CSWIP 3.2 | PCN Level II</p>
+        </div>
+    </footer>
+
+</body>
+</html>
